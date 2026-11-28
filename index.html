@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disiplina Tizimi: Nafs Ustidan Nazorat</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom smooth scrolling and subtle animations */
+        body {
+            background-color: #090d16;
+            color: #e2e8f0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.55);
+        }
+
+        .tab-panel {
+            animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+
+        .breathe-circle {
+            animation: pulseRing 2.5s ease-in-out infinite;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 pb-16">
+
+    <!-- Background Subtle Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8">
+
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="current-date-badge">Yuklanmoqda...</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                    Disiplina Tizimi: <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-indigo-400">Nafs Ustidan Nazorat</span>
+                </h1>
+                <p class="text-slate-400 text-sm mt-1">8 GB RAM qoidasi: tartibsiz o‘ylar o‘rniga aniq qadamlar.</p>
+            </div>
+            
+            <div class="flex items-center gap-2.5 self-start sm:self-center">
+                <button onclick="openSosModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-semibold text-sm transition-all active:scale-95 shadow-lg shadow-rose-950/30">
+                    <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+                    <span>SOS: Reels</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- TOP SUMMARY & LIVE TRACKERS (Always Visible) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            
+            <!-- Card 1: TATU 72 Topshiriq Tracker -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-start justify-between gap-3 mb-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+                            </span>
+                            <h2 class="font-display font-bold text-white text-base">TATU 72 Topshiriq</h2>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Muddat: <span class="text-indigo-300 font-medium">14.01.2027</span> (<span id="tatu-days-left" class="text-white font-semibold">--</span> kun qoldi)</p>
+                    </div>
+                    <div class="text-right">
+                        <span id="tatu-count-display" class="font-display text-2xl font-extrabold text-white">0</span>
+                        <span class="text-slate-400 text-sm font-medium">/ 72</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden mb-3">
+                    <div id="tatu-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+
+                <!-- Controls & Daily Norma -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="text-xs">
+                        <span class="text-slate-400">Kunlik norma: </span>
+                        <span id="tatu-daily-norm" class="inline-block px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 font-semibold">Kuniga 2 ta topshiriq</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="updateTatuCount(-1)" aria-label="Kamaytirish" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-lg flex items-center justify-center transition active:scale-95">-</button>
+                        <input id="tatu-quick-input" type="number" min="0" max="72" value="0" onchange="setTatuCountFromInput(this.value)" class="w-12 h-9 rounded-xl bg-slate-900 border border-slate-700 text-center text-sm font-bold text-white focus:outline-none focus:border-indigo-500" title="Bajarilgan sonini kiriting">
+                        <button onclick="updateTatuCount(1)" aria-label="Qo'shish" class="w-9 h-9 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-lg flex items-center justify-center transition active:scale-95">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Bugungi Disiplina Balli -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex items-start justify-between gap-3 mb-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+                            </span>
+                            <h2 class="font-display font-bold text-white text-base">Bugungi Disiplina Balli</h2>
+                        </div>
+                        <p id="discipline-subtext" class="text-xs text-slate-400 mt-1">0 / 11 blok bajarildi</p>
+                    </div>
+                    <div class="text-right">
+                        <span id="discipline-percent" class="font-display text-2xl font-extrabold text-emerald-400">0%</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden mb-3">
+                    <div id="discipline-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+
+                <!-- Status Badge & Nafs Wins -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span id="discipline-level-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                        1-daraja: Avtopilot
+                    </span>
+                    <div class="inline-flex items-center gap-1.5 text-xs text-slate-300 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/70">
+                        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Nafs ustidan g‘alaba: <strong id="top-nafs-wins" class="text-emerald-400">0</strong></span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- NAVIGATION TABS -->
+        <nav class="glass-card rounded-2xl p-1.5 mb-6 grid grid-cols-2 sm:grid-cols-4 gap-1.5 sticky top-3 z-30 shadow-xl shadow-slate-950/60" role="tablist">
+            <button onclick="switchTab('daily')" id="tab-btn-daily" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Kunlik Tartib</span>
+            </button>
+            <button onclick="switchTab('weekly')" id="tab-btn-weekly" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                <span>Haftalik Reja</span>
+            </button>
+            <button onclick="switchTab('monthly')" id="tab-btn-monthly" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+                <span>Yo‘l Xaritasi</span>
+            </button>
+            <button onclick="switchTab('nafs')" id="tab-btn-nafs" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                <span>Nafs Nazorati</span>
+            </button>
+        </nav>
+
+        <!-- ==================== TAB 1: KUNLIK TARTIB ==================== -->
+        <main id="panel-daily" class="tab-panel">
+            <!-- Controls bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <!-- Day Mode Switch -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800 self-start">
+                    <button onclick="setDayMode('workday')" id="btn-mode-workday" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                        Ish kuni (Dush–Shanba)
+                    </button>
+                    <button onclick="setDayMode('sunday')" id="btn-mode-sunday" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                        Yakshanba (Katta Sakrash)
+                    </button>
+                </div>
+
+                <!-- Reset Button -->
+                <button onclick="openResetModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition self-start sm:self-auto active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                    <span>Kunni yangilash (Reset)</span>
+                </button>
+            </div>
+
+            <!-- Schedule List Container -->
+            <div id="schedule-container" class="space-y-3">
+                <!-- Dynamically rendered by JS -->
+            </div>
+
+            <!-- Quick Daily Reflection Note -->
+            <div class="glass-card rounded-2xl p-5 mt-6">
+                <div class="flex items-center justify-between mb-2">
+                    <label for="daily-note" class="font-display font-bold text-sm text-white flex items-center gap-2">
+                        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+                        Bugungi qisqa xulosa va eslatma
+                    </label>
+                    <span id="note-saved-indicator" class="text-xs text-emerald-400 opacity-0 transition-opacity">Saqlandi ✓</span>
+                </div>
+                <textarea id="daily-note" rows="2" placeholder="Bugun qaysi paytda avtopilotga tushib qolay dedim? Ertangi kun uchun eng muhim 1 ta vazifa nima?" class="w-full rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 transition"></textarea>
+            </div>
+        </main>
+
+        <!-- ==================== TAB 2: HAFTALIK REJA ==================== -->
+        <section id="panel-weekly" class="tab-panel hidden">
+            <div class="mb-4">
+                <h2 class="font-display text-xl font-bold text-white">Haftalik Fokus Matritsasi</h2>
+                <p class="text-slate-400 text-sm">Har bir kunning aniq yuklamasi — charchab qolmasdan barqaror o‘sish uchun.</p>
+            </div>
+
+            <!-- Desktop Table View -->
+            <div class="hidden md:block glass-card rounded-2xl overflow-hidden mb-6">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/90 border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+                            <th class="py-3.5 px-4 font-semibold">Kun</th>
+                            <th class="py-3.5 px-3 font-semibold">Ish</th>
+                            <th class="py-3.5 px-3 font-semibold text-indigo-300">TATU</th>
+                            <th class="py-3.5 px-3 font-semibold text-emerald-300">WebDev</th>
+                            <th class="py-3.5 px-3 font-semibold text-sky-300">Ingliz tili</th>
+                            <th class="py-3.5 px-3 font-semibold text-amber-300">PES 21 (PS5)</th>
+                            <th class="py-3.5 px-3 font-semibold text-rose-300">Oila</th>
+                        </tr>
+                    </thead>
+                    <tbody id="weekly-table-body" class="divide-y divide-slate-800/70 text-sm">
+                        <!-- Rendered via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Card View (Zero Horizontal Scroll) -->
+            <div id="weekly-mobile-cards" class="md:hidden space-y-3 mb-6">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Weekly Totals Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-6">
+                <div class="glass-card rounded-2xl p-4 border-l-4 border-l-slate-400">
+                    <div class="text-xs text-slate-400 font-medium">Asosiy Ish</div>
+                    <div class="font-display text-lg font-bold text-white mt-0.5">~38–42 soat / hafta</div>
+                    <p class="text-xs text-slate-400 mt-1">Haftada 6 kun (09:00–16:30), barqaror daromad manbai.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 border-l-4 border-l-indigo-500">
+                    <div class="text-xs text-indigo-300 font-medium">TATU Topshiriqlari</div>
+                    <div class="font-display text-lg font-bold text-white mt-0.5">14–16 ta / hafta</div>
+                    <p class="text-xs text-slate-400 mt-1">5 haftada 72 ta tugaydi, 14-yanvargacha 2 hafta zaxira qoladi!</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-500">
+                    <div class="text-xs text-emerald-300 font-medium">WebDev (IT Karyera)</div>
+                    <div class="font-display text-lg font-bold text-white mt-0.5">~8.5 soat / hafta</div>
+                    <p class="text-xs text-slate-400 mt-1">Har kuni 1 soat amaliyot + Yakshanba 2.5 soat chuqur loyiha.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-500">
+                    <div class="text-xs text-sky-300 font-medium">Ingliz tili (IELTS 5 → 6.5)</div>
+                    <div class="font-display text-lg font-bold text-white mt-0.5">~5 soat / hafta</div>
+                    <p class="text-xs text-slate-400 mt-1">Ertalabki 35 daqiqa faol mashq + yo‘lda inglizcha podkastlar.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-500 sm:col-span-2">
+                    <div class="text-xs text-amber-300 font-medium">PES 21 (PS5) — Halol Mukofot & Mashq</div>
+                    <div class="font-display text-lg font-bold text-white mt-0.5">3 ta maqsadli sessiya (~2.5 soat) + 2 haftada 1 o‘yin</div>
+                    <p class="text-xs text-slate-400 mt-1">Shunchaki vaqt o‘ldirish emas, aniq texnika ustida ishlash (faqat TATU bajarilgach!).</p>
+                </div>
+            </div>
+
+            <!-- Collapsible PES 21 Plan -->
+            <div class="glass-card rounded-2xl overflow-hidden border border-amber-500/25">
+                <button onclick="togglePesAccordion()" class="w-full flex items-center justify-between p-4 sm:p-5 text-left hover:bg-slate-800/40 transition">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 rounded-xl bg-amber-500/15 text-amber-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 01-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 00-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 01-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 00.657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 01-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 005.427-.63 48.05 48.05 0 00.582-4.717.532.532 0 00-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 00.658-.663 48.422 48.422 0 00-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 01-.61-.58v0z"/></svg>
+                        </span>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-sm sm:text-base">PES 21 da “bot”likdan chiqish rejasi (3 haftalik tizim)</h3>
+                            <p class="text-xs text-slate-400">Kursdoshlar bilan keyingi uchrashuvda revansh olish uchun aniq mashqlar</p>
+                        </div>
+                    </div>
+                    <svg id="pes-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                </button>
+                <div id="pes-content" class="hidden px-4 sm:px-5 pb-5 pt-1 border-t border-slate-800/80">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
+                        <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                            <span class="text-xs font-bold uppercase text-amber-400">1-hafta</span>
+                            <h4 class="font-semibold text-white text-sm mt-1">Himoya & Jockey / Super Cancel</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">X tugmasini bosib yugurib ketavermaslik! Pas yo‘lini yopish, R1+R2 (Super Cancel) bilan himoyachini to‘g‘ri pozitsiyaga olib chiqish.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                            <span class="text-xs font-bold uppercase text-emerald-400">2-hafta</span>
+                            <h4 class="font-semibold text-white text-sm mt-1">Qisqa paslar & L1+X devor</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Shoshilmasdan to‘pni nazorat qilish, L1+X orqali “devor” (one-two) o‘ynash va qanotlardan bo‘sh hudud ochish.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                            <span class="text-xs font-bold uppercase text-indigo-400">3-hafta</span>
+                            <h4 class="font-semibold text-white text-sm mt-1">Finishing & Taktika</h4>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">R2 bilan aylantirib tepish (finesse shot), 1-ga-1 vaziyatda sovuqqonlik va o‘zingizga mos 1 ta asosiy jamoa/formasiyani (masalan 4-3-1-2) yodlash.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: OYLIK YO'L XARITASI ==================== -->
+        <section id="panel-monthly" class="tab-panel hidden">
+            <div class="mb-6">
+                <h2 class="font-display text-xl font-bold text-white">Oylik Strategik Yo‘l Xaritasi</h2>
+                <p class="text-slate-400 text-sm">27.11.2026 dan 14.01.2027 va undan keyingi IT ishga kirish bosqichigacha aniq marshrut.</p>
+            </div>
+
+            <div class="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-2.5 sm:before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-emerald-500 before:via-indigo-500 before:to-slate-700">
+                
+                <!-- Milestone 1 -->
+                <div class="relative glass-card rounded-2xl p-5 border-emerald-500/40 shadow-lg shadow-emerald-950/20">
+                    <span class="absolute -left-[25px] sm:-left-[29px] top-6 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-emerald-500/20"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">1-Bosqich • 27 Noyabr – 15 Dekabr, 2026</span>
+                        <span class="text-xs font-semibold text-emerald-400">Hozirgi Faza</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">“Avtopilotni uzish”</h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span><span><strong>TATU:</strong> 0 → 30 ta topshiriqni yopish (kuniga qat’iy 2 ta).</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span><span><strong>Anti-Reels:</strong> Ertalabki 1 soatlik Reelsni 0 ga tushirish, choyni telefonsiz ichish odatini o‘rnatish.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span><span><strong>WebDev:</strong> Kursning asosiy nazariy va amaliy mavzularini yakunlash.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">▸</span><span><strong>IELTS:</strong> Kunlik 15 ta yangi so‘z + qisqa Listening odatini shakllantirish.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="relative glass-card rounded-2xl p-5">
+                    <span class="absolute -left-[25px] sm:-left-[29px] top-6 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-indigo-500/20"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-bold">2-Bosqich • 16 Dekabr – 31 Dekabr, 2026</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">“Tezlanish”</h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span><span><strong>TATU:</strong> 30 → 60 ta topshiriq (asosiy og‘ir yuk yengillashadi).</span></li>
+                        <li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span><span><strong>WebDev:</strong> Real portfolio loyihani noldan boshlash va funksional qismlarini yozish.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span><span><strong>IELTS:</strong> Reading va Speaking bo‘yicha amaliy mashqlarga o‘tish.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-indigo-400 mt-0.5">▸</span><span><strong>PES 21:</strong> Kursdoshlar bilan revansh o‘yini — yangi himoya va pas taktikasini sinash.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="relative glass-card rounded-2xl p-5">
+                    <span class="absolute -left-[25px] sm:-left-[29px] top-6 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-amber-500/20"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-bold">3-Bosqich • 1 Yanvar – 14 Yanvar, 2027</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">“Finish Chizig‘i”</h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><span><strong>TATU:</strong> 60 → 72 ta topshiriq (100% yopiladi! Katta yuk yelkadan tushadi).</span></li>
+                        <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">▸</span><span><strong>WebDev:</strong> Portfolio loyihani to‘liq tugatish, deploy qilish va GitHub’ga tartibli joylash.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Milestone 4 -->
+                <div class="relative glass-card rounded-2xl p-5 border-indigo-500/30 bg-gradient-to-br from-slate-900/90 to-indigo-950/30">
+                    <span class="absolute -left-[25px] sm:-left-[29px] top-6 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-sky-500/20"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 text-xs font-bold">4-Bosqich • 15 Yanvardan keyin</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">“IT Ishga Kirish Rejimi”</h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">▸</span><span><strong>Vaqt konversiyasi:</strong> TATUdan bo‘shagan kunlik 1.5 soat to‘liq WebDev intervyularga tayyorlanishga yo‘naltiriladi.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">▸</span><span><strong>Karyera:</strong> Kuchli CV/Rezyume tayyorlash, IT kompaniyalarga murojaatlar yuborish va texnik suhbatlardan o‘tish.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">▸</span><span><strong>Ingliz tili:</strong> IELTS 6.5+ darajasini mustahkamlash va xalqaro IT bozoriga tayyorlanish.</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: NAFS NAZORATI ==================== -->
+        <section id="panel-nafs" class="tab-panel hidden space-y-6">
+            
+            <!-- Big Interactive SOS Banner -->
+            <div class="glass-card rounded-2xl p-6 border border-rose-500/30 bg-gradient-to-br from-rose-950/30 via-slate-900 to-slate-900 text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 text-xs font-bold mb-3">
+                    5-daraja Mashqi: Bo‘shliq Qoidasi
+                </div>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white mb-2">
+                    Qo‘lingiz yana Reelsga ketayaptimi?
+                </h2>
+                <p class="text-slate-400 text-sm max-w-xl mx-auto mb-5">
+                    O‘zingizni urishmang. Shunchaki fikr va harakat o‘rtasida 5 soniyalik bo‘shliq yarating. Pastdagi tugmani bosing va nafsning avtomatik buyrug‘ini to‘xtating.
+                </p>
+                
+                <button onclick="openSosModal()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white font-display font-bold text-base shadow-xl shadow-rose-950/50 transition-all active:scale-95 inline-flex items-center justify-center gap-2.5">
+                    <span>🚨 SOS: Reels ko‘rgim kelyapti / Dangasalik bosdi</span>
+                </button>
+
+                <div class="mt-4 text-xs text-slate-400">
+                    Shu kungacha nafs ustidan qozonilgan ongli g‘alabalar: 
+                    <strong id="nafs-tab-wins" class="text-emerald-400 text-sm ml-1">0</strong>
+                </div>
+            </div>
+
+            <!-- Side-by-Side Comparison Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Bolalarcha Nafs -->
+                <div class="glass-card rounded-2xl p-5 border-t-4 border-t-rose-500/70">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="p-2 rounded-xl bg-rose-500/15 text-rose-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+                        </span>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Bolalarcha Nafs</h3>
+                            <p class="text-xs text-rose-300">Hozirgi arzon lazzat quli</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><span class="text-rose-400">✕</span><span>Uyg‘onishi bilan 1 soat Reels ko‘rib choy ichadi.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-rose-400">✕</span><span>“Kayfiyatim yo‘q, ertaga qilarman” deb TATU va WebDevni suradi.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-rose-400">✕</span><span>Kechqurun vijdon azobi va charchoq bilan uxlaydi.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-rose-400">✕</span><span>Kelajakdagi orzularni bugungi 5 daqiqalik rohatga sotadi.</span></li>
+                    </ul>
+                </div>
+
+                <!-- Ulg'aygan Nafs -->
+                <div class="glass-card rounded-2xl p-5 border-t-4 border-t-emerald-500">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="p-2 rounded-xl bg-emerald-500/15 text-emerald-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+                        </span>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Ulg‘aygan Nafs</h3>
+                            <p class="text-xs text-emerald-300">Kelajak va Tartibli Mukofot egasi</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>“Xohlamayapman” degan fikrni eshitadi, lekin uni buyruq deb bilmaydi.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Avval 2 ta TATU va 1 soat WebDevni yopadi, keyin halol mukofot (PES 21) oladi.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Oila bilan suhbatda va choy ustida to‘liq hozir bo‘ladi.</span></li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>Kechqurun o‘zidan mamnun, xotirjam va kuchli bo‘lib uxlaydi.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Nafs bilan Adolatli Shartnoma -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <h3 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                    Nafs bilan Adolatli Shartnoma (3 ta Temir Qoida)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-display font-bold flex items-center justify-center text-sm mb-2.5">1</div>
+                        <h4 class="font-bold text-white text-sm mb-1.5">Nafsni och qoldirma</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Unga arzon dopamin (Reels) o‘rniga sifatli va halol mukofot (PES 21, mazali choy, oilaviy suhbat) ber — lekin <strong>faqat ishdan keyin</strong>. Shunda u senga qarshi isyon qilmaydi.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 font-display font-bold flex items-center justify-center text-sm mb-2.5">2</div>
+                        <h4 class="font-bold text-white text-sm mb-1.5">8 GB RAM qoidasi</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Miyangda 72 ta topshiriq, IELTS, WebDev va ishni bir vaqtda ushlab turma — tizim qotib qoladi. Bugun faqat jadvaldagi <strong>navbatdagi 1 ta blokni</strong> bajar.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 font-display font-bold flex items-center justify-center text-sm mb-2.5">3</div>
+                        <h4 class="font-bold text-white text-sm mb-1.5">Mukammallik tuzog‘iga tushma</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed">Bir kun reja buzilsa yoki avtopilotga tushib qolsang, “hammasi rasvo bo‘ldi” deb tashlab qo‘yma. Payqagan zahoting to‘xta va <strong>ertasi kuni davom et</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ==================== SOS MODAL ==================== -->
+    <div id="sos-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-7 border border-slate-700/80 shadow-2xl text-center relative">
+            
+            <!-- Step 1: 5-second Breathing Countdown -->
+            <div id="sos-step-countdown">
+                <div class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-3">Bo‘shliq Qoidasi</div>
+                <h3 class="font-display text-xl font-bold text-white mb-2">5 soniya chuqur nafas oling...</h3>
+                <p class="text-xs text-slate-400 mb-6">Barmog‘ingizni ekrandan oling. Nafsning shoshqaloq buyrug‘i hozir o‘tib ketadi.</p>
+                
+                <div class="relative w-32 h-32 mx-auto mb-6 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full bg-indigo-500/15 breathe-circle"></div>
+                    <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="52" stroke="#1e293b" stroke-width="6" fill="none" />
+                        <circle id="sos-ring-progress" cx="60" cy="60" r="52" stroke="#10b981" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" class="transition-all duration-1000 ease-linear" />
+                    </svg>
+                    <span id="sos-countdown-num" class="absolute font-display text-4xl font-extrabold text-white">5</span>
+                </div>
+                
+                <p class="text-xs text-slate-500">Nafas oling... va sekin chiqaring.</p>
+            </div>
+
+            <!-- Step 2: Sharp Reflection Prompt -->
+            <div id="sos-step-prompt" class="hidden">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
+                </div>
+                <h3 class="font-display text-lg font-bold text-white mb-3">Endi o‘zingizga rostini ayting:</h3>
+                <blockquote class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-sm text-slate-200 leading-relaxed mb-6 italic">
+                    “Bu harakatim 14-yanvardagi TATU topshiriqlarimga va IT ishga kirishimga yordam beradimi? Men fikrimga qul emasman, men uni tanlayman!”
+                </blockquote>
+
+                <div class="flex flex-col gap-2.5">
+                    <button onclick="recordNafsWin()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm transition active:scale-95">
+                        Nafsni yengdim (+1 g‘alaba)
+                    </button>
+                    <button onclick="closeSosModal()" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm transition">
+                        Keyinroq qaytaman
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-sm w-full p-6 border border-slate-700 shadow-2xl">
+            <h3 class="font-display text-lg font-bold text-white mb-2">Kunni yangilaysizmi?</h3>
+            <p class="text-sm text-slate-400 mb-5">Hozirgi tanlangan kun tartibidagi barcha belgilashlar tozalanadi. TATU hisoblagichi va Nafs g‘alabalari saqlanib qoladi.</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition">Bekor qilish</button>
+                <button onclick="confirmResetDay()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition">Ha, yangilash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-sm shadow-2xl shadow-emerald-950/60 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        Xabar
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ==========================================
+        // 1. DATA DEFINITIONS
+        // ==========================================
+        const WORKDAY_SCHEDULE = [
+            {
+                id: 'wd_1',
+                time: '05:30 – 06:15',
+                category: 'Ibodat',
+                title: 'Bomdod namozi + Telefonsiz uyg‘onish',
+                tip: 'Telefon boshqa xonada tursin. Uyg‘onishi bilan Reels ochmaslik — kunning eng katta g‘alabasi!'
+            },
+            {
+                id: 'wd_2',
+                time: '06:15 – 06:45',
+                category: 'Nonushta',
+                title: '1-mahal ovqat (Xotirjam nonushta)',
+                tip: 'Choyni telefonsiz, 20–30 daqiqada ta’mini sezib ichish. 1 soatlik Reels tuzog‘i yo‘q!'
+            },
+            {
+                id: 'wd_3',
+                time: '06:45 – 07:20',
+                category: 'Ingliz tili',
+                title: 'IELTS 5 → 6.5 (35 daq faol mashq)',
+                tip: '15 ta yangi so‘z yodlash + 1 ta qisqa Listening yoki Reading matnini tahlil qilish.'
+            },
+            {
+                id: 'wd_4',
+                time: '07:20 – 09:00',
+                category: 'Yo‘l',
+                title: 'Ishga tayyorgarlik va yo‘l',
+                tip: 'Yo‘lda bekorga lenta aylantirmang — inglizcha podkast yoki IELTS audio tinglang.'
+            },
+            {
+                id: 'wd_5',
+                time: '09:00 – 16:30',
+                category: 'Ish',
+                title: 'Asosiy ish (6–7 soat) + Peshin & Asr',
+                tip: 'Orada: 13:00 Peshin namozi + 2-mahal tushlik, 15:30 Asr namozi. Ish vaqtida diqqatni jamlang.'
+            },
+            {
+                id: 'wd_6',
+                time: '16:30 – 18:00',
+                category: 'Hordiq',
+                title: 'Uyga qaytish va 20 daqiqa telefonsiz dam olish',
+                tip: 'Ko‘zni yumib yoting, miyani qayta yuklang. Telefon ekraniga qaramaslik tezroq tiklanish beradi.'
+            },
+            {
+                id: 'wd_7',
+                time: '18:00 – 19:00',
+                category: 'Oila',
+                title: 'Shom namozi + 3-mahal kechki ovqat va suhbat',
+                tip: 'Oila davrasida telefonni chetga qo‘ying. Samimiy suhbat qalbga xotirjamlik beradi.'
+            },
+            {
+                id: 'wd_8',
+                time: '19:00 – 20:30',
+                category: 'TATU',
+                title: '2 ta TATU topshirig‘ini bajarish (Prioritet #1)',
+                tip: '90 daqiqa chuqur fokus — Pomodoro (45 daq ish / 5 daq tanaffus / 40 daq ish). Bajarilgach tepadagi hisoblagichga +2 qo‘shing!'
+            },
+            {
+                id: 'wd_9',
+                time: '20:30 – 21:30',
+                category: 'WebDev',
+                title: 'Web dasturlash kursi va kod yozish (60 daq)',
+                tip: 'Faqat video ko‘rib o‘tirmang — albatta qo‘lingiz bilan kod yozib amaliyot qiling.'
+            },
+            {
+                id: 'wd_10',
+                time: '21:30 – 22:15',
+                category: 'Mukofot',
+                title: 'Xufton namozi + Nafsga halol mukofot',
+                tip: 'PES 21 mashqi (Sesh/Pay/Shanba) yoki kitob/dam olish. Qoida: Faqat TATU bajarilgach ruxsat!'
+            },
+            {
+                id: 'wd_11',
+                time: '22:15 – 23:00',
+                category: 'Uyqu',
+                title: 'Kun yakuni va 23:00 da uxlash',
+                tip: 'Ertangi kunni belgilang, telefonni qo‘l yetmaydigan joyga qo‘ying (6.5–7 soat sifatli uyqu).'
+            }
+        ];
+
+        const SUNDAY_SCHEDULE = [
+            {
+                id: 'su_1',
+                time: '06:00 – 07:30',
+                category: 'Ibodat',
+                title: 'Bomdod, telefonsiz nonushta va haftalik tahlil',
+                tip: 'O‘tgan haftada nima yaxshi chiqdi va qayerda avtopilotga tushdingiz? Xotirjam tahlil qiling.'
+            },
+            {
+                id: 'su_2',
+                time: '08:00 – 10:30',
+                category: 'TATU',
+                title: 'TATU Marafon (3–4 ta topshiriq yopish)',
+                tip: 'Haftalik zaxira yaratish vaqti! Telefonsiz chuqur fokus bilan 14-yanvarga katta qadam tashlang.'
+            },
+            {
+                id: 'su_3',
+                time: '10:30 – 13:00',
+                category: 'WebDev',
+                title: 'WebDev Chuqur Loyiha (2.5 soat uzluksiz kod)',
+                tip: 'Portfolio uchun real loyiha ustida ishlash — aynan shu soatlar sizni IT ishga yaqinlashtiradi.'
+            },
+            {
+                id: 'su_4',
+                time: '13:00 – 15:30',
+                category: 'Oila',
+                title: 'Peshin + Oila bilan tushlik va sifatli vaqt',
+                tip: 'Ota-ona va yaqinlar bilan birga bo‘ling, uy yumushlariga qarashing.'
+            },
+            {
+                id: 'su_5',
+                time: '15:30 – 17:00',
+                category: 'Ingliz tili',
+                title: 'Asr + IELTS to‘liq amaliyot',
+                tip: '1 ta to‘liq Listening yoki Reading testini vaqtga qarab yechib, xatolarini tahlil qiling.'
+            },
+            {
+                id: 'su_6',
+                time: '17:00 – 18:30',
+                category: 'Mukofot',
+                title: 'PS5: PES 21 Maqsadli Mashq (90 daq)',
+                tip: 'Taktika, himoya, paslar — kursdoshlar bilan o‘yinda g‘alaba qozonish uchun ongli mashg‘ulot.'
+            },
+            {
+                id: 'su_7',
+                time: '18:30 – 22:30',
+                category: 'Uyqu',
+                title: 'Shom, oilaviy kechki ovqat, Xufton va erta uyqu',
+                tip: 'Yangi haftaga ruhan va jismonan tayyorlanib, telefonni uzoqqa qo‘yib uxlash.'
+            }
+        ];
+
+        const WEEKLY_MATRIX = [
+            { day: 'Dushanba', ish: '09:00–16:30', tatu: '2 ta topshiriq', webdev: '60 daq kod', eng: '35 daq + podkast', pes: 'Dam (Kitob)', oila: 'Kechki suhbat' },
+            { day: 'Seshanba', ish: '09:00–16:30', tatu: '2 ta topshiriq', webdev: '60 daq kod', eng: '35 daq + podkast', pes: '30 daq mashq', oila: 'Kechki suhbat' },
+            { day: 'Chorshanba', ish: '09:00–16:30', tatu: '2 ta topshiriq', webdev: '60 daq kod', eng: '35 daq + podkast', pes: 'Dam (Kitob)', oila: 'Kechki suhbat' },
+            { day: 'Payshanba', ish: '09:00–16:30', tatu: '2 ta topshiriq', webdev: '60 daq kod', eng: '35 daq + podkast', pes: '30 daq mashq', oila: 'Kechki suhbat' },
+            { day: 'Juma', ish: '09:00–16:30', tatu: '2 ta topshiriq', webdev: '60 daq kod', eng: '35 daq + podkast', pes: 'Dam (Juma)', oila: 'Oilaviy kecha' },
+            { day: 'Shanba', ish: '09:00–16:30', tatu: '2 ta topshiriq', webdev: '60 daq kod', eng: '35 daq + podkast', pes: '30 daq / O‘yin*', oila: 'Kechki suhbat' },
+            { day: 'Yakshanba', ish: 'Dam olish', tatu: '3–4 ta (Marafon)', webdev: '2.5 soat loyiha', eng: '90 daq test', pes: '90 daq taktika', oila: 'Katta vaqt (2.5s)' }
+        ];
+
+        const CATEGORY_STYLES = {
+            'Ibodat': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+            'Nonushta': 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+            'Ingliz tili': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+            'Yo‘l': 'bg-slate-700/60 text-slate-300 border-slate-600/50',
+            'Ish': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+            'Hordiq': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+            'Oila': 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+            'TATU': 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
+            'WebDev': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+            'Mukofot': 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+            'Uyqu': 'bg-slate-800 text-slate-300 border-slate-700'
+        };
+
+        // ==========================================
+        // 2. STATE MANAGEMENT & LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY = 'disiplina_tizimi_v1';
+
+        const defaultState = {
+            activeTab: 'daily',
+            dayMode: 'workday', // 'workday' | 'sunday'
+            tatuCompleted: 0,
+            checkedItems: {}, // { wd_1: true, ... }
+            nafsWins: 0,
+            dailyNote: ''
+        };
+
+        let state = loadState();
+        let sosTimerInterval = null;
+        let toastTimeout = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return { ...defaultState };
+                const parsed = JSON.parse(raw);
+                return {
+                    ...defaultState,
+                    ...parsed,
+                    checkedItems: parsed.checkedItems || {}
+                };
+            } catch (e) {
+                console.warn('localStorage yuklashda xatolik:', e);
+                return { ...defaultState };
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('localStorage saqlashda xatolik:', e);
+            }
+        }
+
+        // ==========================================
+        // 3. DATE & TATU TRACKER LOGIC
+        // ==========================================
+        function updateDateAndTatu() {
+            const now = new Date();
+            const monthsUz = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
+            const daysUz = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+            
+            const dateStr = `${now.getDate()}-${monthsUz[now.getMonth()]}, ${now.getFullYear()} • ${daysUz[now.getDay()]}`;
+            document.getElementById('current-date-badge').textContent = dateStr;
+
+            // Deadline: 14.01.2027 (end of day)
+            const deadline = new Date(2027, 0, 14, 23, 59, 59);
+            const diffMs = deadline.getTime() - now.getTime();
+            const daysLeft = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+
+            document.getElementById('tatu-days-left').textContent = daysLeft;
+
+            const completed = Math.min(72, Math.max(0, state.tatuCompleted));
+            const remaining = Math.max(0, 72 - completed);
+            const percent = Math.round((completed / 72) * 100);
+
+            document.getElementById('tatu-count-display').textContent = completed;
+            document.getElementById('tatu-quick-input').value = completed;
+            document.getElementById('tatu-progress-bar').style.width = `${percent}%`;
+
+            const normEl = document.getElementById('tatu-daily-norm');
+            if (remaining === 0) {
+                normEl.textContent = 'Barcha 72 ta topshiriq yopildi! 🎉';
+                normEl.className = 'inline-block px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold';
+            } else {
+                const exactPerDay = remaining / daysLeft;
+                const recommendedPerDay = Math.ceil(exactPerDay);
+                normEl.textContent = `Kuniga ${recommendedPerDay} ta topshiriq (${exactPerDay.toFixed(1)}/kun)`;
+                normEl.className = 'inline-block px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 font-semibold';
+            }
+        }
+
+        function updateTatuCount(delta) {
+            const next = Math.min(72, Math.max(0, state.tatuCompleted + delta));
+            if (next !== state.tatuCompleted) {
+                state.tatuCompleted = next;
+                saveState();
+                updateDateAndTatu();
+                if (delta > 0) {
+                    showToast(`Ajoyib! TATU topshiriqlari: ${next} / 72`);
+                }
+            }
+        }
+
+        function setTatuCountFromInput(val) {
+            let num = parseInt(val, 10);
+            if (isNaN(num)) num = 0;
+            num = Math.min(72, Math.max(0, num));
+            state.tatuCompleted = num;
+            saveState();
+            updateDateAndTatu();
+        }
+
+        // ==========================================
+        // 4. DAILY SCHEDULE & DISCIPLINE SCORE
+        // ==========================================
+        function getActiveSchedule() {
+            return state.dayMode === 'workday' ? WORKDAY_SCHEDULE : SUNDAY_SCHEDULE;
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule-container');
+            const items = getActiveSchedule();
+
+            // Update Day Mode Toggle Buttons
+            const btnWork = document.getElementById('btn-mode-workday');
+            const btnSun = document.getElementById('btn-mode-sunday');
+            if (state.dayMode === 'workday') {
+                btnWork.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md';
+                btnSun.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200';
+            } else {
+                btnSun.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-600 text-white shadow-md';
+                btnWork.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200';
+            }
+
+            container.innerHTML = items.map(item => {
+                const isDone = !!state.checkedItems[item.id];
+                const catStyle = CATEGORY_STYLES[item.category] || 'bg-slate-700 text-slate-300 border-slate-600';
+
+                return `
+                    <div onclick="toggleScheduleItem('${item.id}')" class="group cursor-pointer rounded-2xl p-4 sm:p-4.5 border transition-all duration-200 flex items-start gap-3.5 ${
+                        isDone 
+                        ? 'bg-emerald-950/20 border-emerald-500/35 opacity-80' 
+                        : 'glass-card hover:border-slate-600/80 hover:bg-slate-900/90'
+                    }">
+                        <!-- Custom Checkbox -->
+                        <div class="mt-0.5 shrink-0 w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all ${
+                            isDone 
+                            ? 'bg-emerald-500 border-emerald-500 text-slate-950 scale-105' 
+                            : 'border-slate-600 group-hover:border-emerald-400 bg-slate-950/60'
+                        }">
+                            ${isDone ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' : ''}
+                        </div>
+
+                        <!-- Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <span class="text-xs font-bold font-mono text-slate-300 bg-slate-800/90 px-2.5 py-0.5 rounded-md border border-slate-700/70">
+                                    ${item.time}
+                                </span>
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${catStyle}">
+                                    ${item.category}
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-sm sm:text-base transition-colors ${
+                                isDone ? 'line-through text-slate-400' : 'text-white'
+                            }">
+                                ${item.title}
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                                ${item.tip}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateDisciplineScore();
+        }
+
+        function toggleScheduleItem(id) {
+            state.checkedItems[id] = !state.checkedItems[id];
+            saveState();
+            renderSchedule();
+        }
+
+        function setDayMode(mode) {
+            state.dayMode = mode;
+            saveState();
+            renderSchedule();
+        }
+
+        function updateDisciplineScore() {
+            const items = getActiveSchedule();
+            const total = items.length;
+            const done = items.filter(i => !!state.checkedItems[i.id]).length;
+            const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('discipline-percent').textContent = `${percent}%`;
+            document.getElementById('discipline-subtext').textContent = `${done} / ${total} blok bajarildi (${state.dayMode === 'workday' ? 'Ish kuni' : 'Yakshanba'})`;
+            document.getElementById('discipline-progress-bar').style.width = `${percent}%`;
+
+            const badge = document.getElementById('discipline-level-badge');
+            if (percent <= 25) {
+                badge.textContent = '1-daraja: Avtopilot';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+            } else if (percent <= 55) {
+                badge.textContent = '3-daraja: Motivatsiya Kurashi';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30';
+            } else if (percent <= 85) {
+                badge.textContent = '4-daraja: Kuzatuvchi';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30';
+            } else {
+                badge.textContent = '5-daraja: Disiplina Ustasi';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm shadow-emerald-500/20';
+            }
+        }
+
+        // ==========================================
+        // 5. WEEKLY MATRIX RENDERING
+        // ==========================================
+        function renderWeeklyMatrix() {
+            const tbody = document.getElementById('weekly-table-body');
+            const mobileContainer = document.getElementById('weekly-mobile-cards');
+
+            tbody.innerHTML = WEEKLY_MATRIX.map((row, idx) => {
+                const isSunday = idx === 6;
+                return `
+                    <tr class="${isSunday ? 'bg-emerald-950/20' : 'hover:bg-slate-800/30'} transition-colors">
+                        <td class="py-3.5 px-4 font-display font-bold ${isSunday ? 'text-emerald-400' : 'text-white'}">${row.day}</td>
+                        <td class="py-3.5 px-3 text-slate-300">${row.ish}</td>
+                        <td class="py-3.5 px-3 font-medium text-indigo-300">${row.tatu}</td>
+                        <td class="py-3.5 px-3 font-medium text-emerald-300">${row.webdev}</td>
+                        <td class="py-3.5 px-3 text-sky-300">${row.eng}</td>
+                        <td class="py-3.5 px-3 text-amber-300">${row.pes}</td>
+                        <td class="py-3.5 px-3 text-rose-300">${row.oila}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            mobileContainer.innerHTML = WEEKLY_MATRIX.map((row, idx) => {
+                const isSunday = idx === 6;
+                return `
+                    <div class="glass-card rounded-2xl p-4 ${isSunday ? 'border-emerald-500/40 bg-emerald-950/15' : ''}">
+                        <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-800">
+                            <span class="font-display font-bold text-base ${isSunday ? 'text-emerald-400' : 'text-white'}">${row.day}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">${row.ish}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div><span class="text-slate-500 block">TATU</span><span class="text-indigo-300 font-semibold">${row.tatu}</span></div>
+                            <div><span class="text-slate-500 block">WebDev</span><span class="text-emerald-300 font-semibold">${row.webdev}</span></div>
+                            <div><span class="text-slate-500 block">Ingliz tili</span><span class="text-sky-300">${row.eng}</span></div>
+                            <div><span class="text-slate-500 block">PES 21</span><span class="text-amber-300">${row.pes}</span></div>
+                            <div class="col-span-2 pt-1"><span class="text-slate-500">Oila: </span><span class="text-rose-300">${row.oila}</span></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function togglePesAccordion() {
+            const content = document.getElementById('pes-content');
+            const chevron = document.getElementById('pes-chevron');
+            const isHidden = content.classList.contains('hidden');
+            if (isHidden) {
+                content.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // ==========================================
+        // 6. TABS NAVIGATION
+        // ==========================================
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            saveState();
+
+            const tabs = ['daily', 'weekly', 'monthly', 'nafs'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`panel-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-indigo-600 to-emerald-600 text-white shadow-lg shadow-indigo-950/50';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-800/60';
+                }
+            });
+        }
+
+        // ==========================================
+        // 7. SOS MODAL & NAFS WINS
+        // ==========================================
+        function updateNafsWinsDisplay() {
+            document.getElementById('top-nafs-wins').textContent = state.nafsWins;
+            document.getElementById('nafs-tab-wins').textContent = state.nafsWins;
+        }
+
+        function openSosModal() {
+            const modal = document.getElementById('sos-modal');
+            const stepCountdown = document.getElementById('sos-step-countdown');
+            const stepPrompt = document.getElementById('sos-step-prompt');
+            const numEl = document.getElementById('sos-countdown-num');
+            const ringEl = document.getElementById('sos-ring-progress');
+
+            // Reset modal steps
+            stepCountdown.classList.remove('hidden');
+            stepPrompt.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            let seconds = 5;
+            const totalCircumference = 326.7;
+            numEl.textContent = seconds;
+            ringEl.style.transition = 'none';
+            ringEl.style.strokeDashoffset = '0';
+
+            // Trigger smooth ring animation
+            requestAnimationFrame(() => {
+                ringEl.style.transition = 'stroke-dashoffset 1s linear';
+            });
+
+            if (sosTimerInterval) clearInterval(sosTimerInterval);
+
+            sosTimerInterval = setInterval(() => {
+                seconds--;
+                const offset = totalCircumference * ((5 - seconds) / 5);
+                ringEl.style.strokeDashoffset = `${offset}`;
+                
+                if (seconds > 0) {
+                    numEl.textContent = seconds;
+                } else {
+                    clearInterval(sosTimerInterval);
+                    sosTimerInterval = null;
+                    stepCountdown.classList.add('hidden');
+                    stepPrompt.classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        function closeSosModal() {
+            if (sosTimerInterval) {
+                clearInterval(sosTimerInterval);
+                sosTimerInterval = null;
+            }
+            const modal = document.getElementById('sos-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function recordNafsWin() {
+            state.nafsWins += 1;
+            saveState();
+            updateNafsWinsDisplay();
+            closeSosModal();
+            showToast(`Barakalla! Nafs ustidan #${state.nafsWins}-g‘alaba qozonildi!`);
+        }
+
+        // ==========================================
+        // 8. RESET MODAL & DAILY NOTE
+        // ==========================================
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetDay() {
+            const items = getActiveSchedule();
+            items.forEach(item => {
+                delete state.checkedItems[item.id];
+            });
+            saveState();
+            renderSchedule();
+            closeResetModal();
+            showToast('Kun tartibi yangilandi — yangi kuch bilan boshlang!');
+        }
+
+        function initDailyNote() {
+            const noteEl = document.getElementById('daily-note');
+            const savedBadge = document.getElementById('note-saved-indicator');
+            noteEl.value = state.dailyNote || '';
+
+            let saveTimer = null;
+            noteEl.addEventListener('input', () => {
+                state.dailyNote = noteEl.value;
+                saveState();
+                savedBadge.style.opacity = '1';
+                if (saveTimer) clearTimeout(saveTimer);
+                saveTimer = setTimeout(() => {
+                    savedBadge.style.opacity = '0';
+                }, 1500);
+            });
+        }
+
+        // ==========================================
+        // 9. TOAST HELPER
+        // ==========================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // ==========================================
+        // 10. INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDateAndTatu();
+            renderWeeklyMatrix();
+            updateNafsWinsDisplay();
+            initDailyNote();
+            renderSchedule();
+            switchTab(state.activeTab || 'daily');
+        });
+    </script>
+</body>
+</html>
